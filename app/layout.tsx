@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { SITE_URL } from "@/lib/site-config";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-[#FAF7F4] text-[#18151C] selection:bg-[#18151C] selection:text-[#FAF7F4]">
         {children}
+        <Analytics />
       </body>
     </html>
   );
