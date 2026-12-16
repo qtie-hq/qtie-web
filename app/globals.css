@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #faf7f4;
+  --surface: #ffffff;
+  --surface-blush: #f3ece8;
+  --border: #e5ddd7;
+  --foreground: #18151c;
+  --muted: #6b6472;
+  --subtle: #8f8796;
+  --accent: #d44d7a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant);
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.qtie-serif {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.qtie-hero-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.85rem, 1.85rem + 3.5vw, 5rem);
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.qtie-pretty {
+  text-wrap: pretty;
+}
+
+.qtie-btn {
+  transition: background-color 0.22s ease, color 0.22s ease,
+    border-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.qtie-btn:active {
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.99);
+  }
+}
+
+/* Native interaction-deferred form validation */
+.qtie-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fff6f6;
+}
+
+.qtie-input:is(:user-valid) {
+  border-color: #18151c;
+}
+
+/* Accessible animated disclosure */
+.qtie-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.qtie-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.qtie-details .qtie-chevron {
+  transition: transform 0.2s ease;
+}
+
+.qtie-details[open] .qtie-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .qtie-details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.25s ease, content-visibility 0.25s ease allow-discrete;
+  }
+
+  .qtie-details:not([open])::details-content {
+    block-size: 0;
+  }
+}
